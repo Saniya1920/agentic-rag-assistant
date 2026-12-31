@@ -16,14 +16,15 @@ PINECONE_API_KEY = os.getenv("PINECONE_API_KEY")
 # Pinecone settings
 PINECONE_INDEX_NAME = os.getenv(
     "PINECONE_INDEX_NAME",
-    "agentic-rag-index"
+    "agentic-rag-e5"
 )
 
 # LLM settings
 LLM_MODEL = "openai/gpt-oss-120b"
 
-# Embedding model
-EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
+# Embedding model (hosted by Pinecone, so no local model is needed)
+EMBEDDING_MODEL = "multilingual-e5-large"
+EMBEDDING_DIMENSION = 1024
 
 # Document processing settings
 CHUNK_SIZE = 1000

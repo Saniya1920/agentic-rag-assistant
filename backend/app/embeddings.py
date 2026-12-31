@@ -1,22 +1,21 @@
-from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_pinecone import PineconeEmbeddings
+
 from app.config import EMBEDDING_MODEL
 
 
 def get_embeddings():
-    """Create and return the HuggingFace embedding model."""
+    """Create the embedding model that runs on Pinecone's servers."""
 
-    embeddings = HuggingFaceEmbeddings(
-        model_name=EMBEDDING_MODEL,
-        model_kwargs={"device": "cpu"},
-        encode_kwargs={"normalize_embeddings": True}
-    )
+    # PineconeEmbeddings reads PINECONE_API_KEY from the environment.
+    # Importing app.config above already loaded it from your .env file.
+    embeddings = PineconeEmbeddings(model=EMBEDDING_MODEL)
 
     return embeddings
 
 
 if __name__ == "__main__":
 
-    print("Loading embedding model...")
+    print("Contacting Pinecone embedding service...")
 
     embeddings = get_embeddings()
 
