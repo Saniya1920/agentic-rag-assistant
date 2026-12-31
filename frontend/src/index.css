@@ -1,0 +1,50 @@
+/* Global styles for Agentic RAG */
+
+:root {
+font-family: Inter, system-ui, Arial, sans-serif;
+font-synthesis: none;
+text-rendering: optimizeLegibility;
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+
+color: #e5e7eb;
+background: #0f1117;
+
+font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+  }
+
+html,
+body {
+margin: 0;
+padding: 0;
+width: 100%;
+min-width: 320px;
+min-height: 100vh;
+}
+
+body {
+min-height: 100vh;
+}
+
+button,
+input,
+textarea {
+font: inherit;
+}
+
+button {
+cursor: pointer;
+}
+
+a {
+color: inherit;
+}
+
+#root {
+width: 100%;
+min-height: 100vh;
+}

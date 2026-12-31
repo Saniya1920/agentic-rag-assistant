@@ -20,7 +20,7 @@ PINECONE_INDEX_NAME = os.getenv(
 )
 
 # LLM settings
-LLM_MODEL = "llama-3.3-70b-versatile"
+LLM_MODEL = "openai/gpt-oss-120b"
 
 # Embedding model
 EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
@@ -32,6 +32,16 @@ CHUNK_OVERLAP = 200
 # Retrieval settings
 RETRIEVAL_K = 4
 MAX_RETRIES = 2
+
+# Frontend CORS settings
+ALLOWED_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv(
+        "ALLOWED_ORIGINS",
+        "http://localhost:5173"
+    ).split(",")
+    if origin.strip()
+]
 
 
 def validate_config():
